@@ -212,125 +212,125 @@ public class Program
     #endregion
 
 
-    #region Read
+    #region 3-Read
 
-    static void FindCourse(int id)
-    {
-        using var context = new AppDbContext();
-        var course = context.Courses.Find(id);
-        Console.WriteLine(course is null ? $"Course with Id {id} not found." : $"Found by Id: {course.Title}");
-    }
+    //static void FindCourse(int id)
+    //{
+    //    using var context = new AppDbContext();
+    //    var course = context.Courses.Find(id);
+    //    Console.WriteLine(course is null ? $"Course with Id {id} not found." : $"Found by Id: {course.Title}");
+    //}
 
-    static void FindCourse(string title)
-    {
-        using var context = new AppDbContext();
-        var course = context.Courses.FirstOrDefault(c => c.Title == title);
-        Console.WriteLine(course is null ? $"Course '{title}' not found." : $"Found by title: {course.Title} (Id {course.Id})");
-    }
+    //static void FindCourse(string title)
+    //{
+    //    using var context = new AppDbContext();
+    //    var course = context.Courses.FirstOrDefault(c => c.Title == title);
+    //    Console.WriteLine(course is null ? $"Course '{title}' not found." : $"Found by title: {course.Title} (Id {course.Id})");
+    //}
 
-    static void FilterCourses(decimal min, decimal max)
-    {
-        using var context = new AppDbContext();
-        var courses = context.Courses
-            .Where(c => c.Price >= min && c.Price <= max)
-            .OrderByDescending(c => c.Price)
-            .Select(c => new { c.Title, c.Level, c.Price })
-            .ToList();
+    //static void FilterCourses(decimal min, decimal max)
+    //{
+    //    using var context = new AppDbContext();
+    //    var courses = context.Courses
+    //        .Where(c => c.Price >= min && c.Price <= max)
+    //        .OrderByDescending(c => c.Price)
+    //        .Select(c => new { c.Title, c.Level, c.Price })
+    //        .ToList();
 
-        Console.WriteLine($"Courses priced {min} - {max}:");
-        foreach (var c in courses)
-            Console.WriteLine($"  {c.Title} | {c.Level} | {c.Price:F2}");
-    }
+    //    Console.WriteLine($"Courses priced {min} - {max}:");
+    //    foreach (var c in courses)
+    //        Console.WriteLine($"  {c.Title} | {c.Level} | {c.Price:F2}");
+    //}
 
-    static void PrintSubCategories(int parentId)
-    {
-        using var context = new AppDbContext();
-        var parent = context.Categories.Find(parentId);
-        if (parent is null) { Console.WriteLine($"Category {parentId} not found."); return; }
+    //static void PrintSubCategories(int parentId)
+    //{
+    //    using var context = new AppDbContext();
+    //    var parent = context.Categories.Find(parentId);
+    //    if (parent is null) { Console.WriteLine($"Category {parentId} not found."); return; }
 
-        var subs = context.Categories.Where(c => c.ParentCategoryId == parentId).ToList();
-        Console.WriteLine($"Sub-categories of '{parent.Name}':");
-        if (subs.Count == 0) Console.WriteLine("  (none)");
-        foreach (var c in subs) Console.WriteLine($"  {c.Id}: {c.Name}");
-    }
+    //    var subs = context.Categories.Where(c => c.ParentCategoryId == parentId).ToList();
+    //    Console.WriteLine($"Sub-categories of '{parent.Name}':");
+    //    if (subs.Count == 0) Console.WriteLine("  (none)");
+    //    foreach (var c in subs) Console.WriteLine($"  {c.Id}: {c.Name}");
+    //}
 
-    static void PrintTopLevelCategories()
-    {
-        using var context = new AppDbContext();
-        var top = context.Categories.Where(c => c.ParentCategoryId == null).ToList();
-        Console.WriteLine("Top-level categories:");
-        foreach (var c in top) Console.WriteLine($"  {c.Id}: {c.Name}");
-    }
+    //static void PrintTopLevelCategories()
+    //{
+    //    using var context = new AppDbContext();
+    //    var top = context.Categories.Where(c => c.ParentCategoryId == null).ToList();
+    //    Console.WriteLine("Top-level categories:");
+    //    foreach (var c in top) Console.WriteLine($"  {c.Id}: {c.Name}");
+    //}
 
-    static void PrintRoster(int courseId)
-    {
-        using var context = new AppDbContext();
-        var course = context.Courses.Find(courseId);
-        if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
+    //static void PrintRoster(int courseId)
+    //{
+    //    using var context = new AppDbContext();
+    //    var course = context.Courses.Find(courseId);
+    //    if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
 
-        var studentIds = context.Enrollments
-            .Where(e => e.CourseId == courseId)
-            .Select(e => e.StudentId)
-            .ToList();
+    //    var studentIds = context.Enrollments
+    //        .Where(e => e.CourseId == courseId)
+    //        .Select(e => e.StudentId)
+    //        .ToList();
 
-        var names = context.Students
-            .Where(s => studentIds.Contains(s.Id))
-            .Select(s => s.FullName)
-            .ToList();
+    //    var names = context.Students
+    //        .Where(s => studentIds.Contains(s.Id))
+    //        .Select(s => s.FullName)
+    //        .ToList();
 
-        Console.WriteLine($"'{course.Title}' has {studentIds.Count} enrolled student(s):");
-        foreach (var n in names) Console.WriteLine($"  {n}");
-    }
+    //    Console.WriteLine($"'{course.Title}' has {studentIds.Count} enrolled student(s):");
+    //    foreach (var n in names) Console.WriteLine($"  {n}");
+    //}
 
     #endregion
 
 
-    #region Update
+    #region 4-Update
 
-    static void ChangePrice(int courseId, decimal newPrice)
-    {
-        using var context = new AppDbContext();
-        if (newPrice < 0) { Console.WriteLine("Price cannot be negative."); return; }
+    //static void ChangePrice(int courseId, decimal newPrice)
+    //{
+    //    using var context = new AppDbContext();
+    //    if (newPrice < 0) { Console.WriteLine("Price cannot be negative."); return; }
 
-        var course = context.Courses.Find(courseId);
-        if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
+    //    var course = context.Courses.Find(courseId);
+    //    if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
 
-        decimal old = course.Price;
-        course.Price = newPrice;
-        context.SaveChanges();
-        Console.WriteLine($"'{course.Title}' price changed {old:F2} -> {newPrice:F2}");
-    }
+    //    decimal old = course.Price;
+    //    course.Price = newPrice;
+    //    context.SaveChanges();
+    //    Console.WriteLine($"'{course.Title}' price changed {old:F2} -> {newPrice:F2}");
+    //}
 
-    static void UpdateProgress(int studentId, int courseId, int progress)
-    {
-        using var context = new AppDbContext();
-        if (progress < 0 || progress > 100)
-        {
-            Console.WriteLine($"Refused: progress {progress} must be between 0 and 100.");
-            return;
-        }
+    //static void UpdateProgress(int studentId, int courseId, int progress)
+    //{
+    //    using var context = new AppDbContext();
+    //    if (progress < 0 || progress > 100)
+    //    {
+    //        Console.WriteLine($"Refused: progress {progress} must be between 0 and 100.");
+    //        return;
+    //    }
 
-        var enrollment = context.Enrollments.Find(studentId, courseId);
-        if (enrollment is null) { Console.WriteLine("Enrollment not found."); return; }
+    //    var enrollment = context.Enrollments.Find(studentId, courseId);
+    //    if (enrollment is null) { Console.WriteLine("Enrollment not found."); return; }
 
-        enrollment.ProgressPercentage = progress;
-        if (progress == 100) enrollment.Status = EnrollmentStatus.Completed;
-        context.SaveChanges();
-        Console.WriteLine($"Progress updated to {progress}% (status: {enrollment.Status}).");
-    }
+    //    enrollment.ProgressPercentage = progress;
+    //    if (progress == 100) enrollment.Status = EnrollmentStatus.Completed;
+    //    context.SaveChanges();
+    //    Console.WriteLine($"Progress updated to {progress}% (status: {enrollment.Status}).");
+    //}
 
-    static void PublishCourse(int courseId)
-    {
-        using var context = new AppDbContext();
-        var course = context.Courses.Find(courseId);
-        if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
-        if (course.IsPublished) { Console.WriteLine($"'{course.Title}' is already published."); return; }
+    //static void PublishCourse(int courseId)
+    //{
+    //    using var context = new AppDbContext();
+    //    var course = context.Courses.Find(courseId);
+    //    if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
+    //    if (course.IsPublished) { Console.WriteLine($"'{course.Title}' is already published."); return; }
 
-        course.IsPublished = true;
-        course.PublishedAt = DateTime.Now;
-        context.SaveChanges();
-        Console.WriteLine($"'{course.Title}' published on {course.PublishedAt:yyyy-MM-dd}.");
-    }
+    //    course.IsPublished = true;
+    //    course.PublishedAt = DateTime.Now;
+    //    context.SaveChanges();
+    //    Console.WriteLine($"'{course.Title}' published on {course.PublishedAt:yyyy-MM-dd}.");
+    //}
 
     #endregion
 
