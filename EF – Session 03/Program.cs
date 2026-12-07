@@ -7,7 +7,7 @@ namespace LearningPlatform;
 
 public class Program
 {
-    //#region Main
+    #region Main
 
     //public static void Main()
     //{
@@ -63,46 +63,46 @@ public class Program
 
     //static void Header(string title) => Console.WriteLine($"\n{title} ");
 
-    //#endregion
+    #endregion
 
 
-    #region Seeding
+    #region 1-Seeding
 
-    static void SeedStudentsAndEnrollments()
-    {
-        using var context = new AppDbContext();
+    //static void SeedStudentsAndEnrollments()
+    //{
+    //    using var context = new AppDbContext();
 
-        if (!context.Students.Any())
-        {
-            context.Students.AddRange(
-                new Student { FullName = "Ali Mostafa", Email = "ali@mail.com", DateOfBirth = new DateTime(2000, 5, 12) },
-                new Student { FullName = "Nour Ahmed", Email = "nour@mail.com", DateOfBirth = new DateTime(1999, 8, 3) },
-                new Student { FullName = "Hana Said", Email = "hana@mail.com", DateOfBirth = new DateTime(2001, 1, 25) },
-                new Student { FullName = "Youssef Adel", Email = "youssef@mail.com", DateOfBirth = new DateTime(1998, 11, 9) },
-                new Student { FullName = "Mariam Samy", Email = "mariam@mail.com", DateOfBirth = new DateTime(2002, 4, 17) });
-            context.SaveChanges();
-            Console.WriteLine("Seeded 5 students.");
-        }
+    //    if (!context.Students.Any())
+    //    {
+    //        context.Students.AddRange(
+    //            new Student { FullName = "Ali Mostafa", Email = "ali@mail.com", DateOfBirth = new DateTime(2000, 5, 12) },
+    //            new Student { FullName = "Nour Ahmed", Email = "nour@mail.com", DateOfBirth = new DateTime(1999, 8, 3) },
+    //            new Student { FullName = "Hana Said", Email = "hana@mail.com", DateOfBirth = new DateTime(2001, 1, 25) },
+    //            new Student { FullName = "Youssef Adel", Email = "youssef@mail.com", DateOfBirth = new DateTime(1998, 11, 9) },
+    //            new Student { FullName = "Mariam Samy", Email = "mariam@mail.com", DateOfBirth = new DateTime(2002, 4, 17) });
+    //        context.SaveChanges();
+    //        Console.WriteLine("Seeded 5 students.");
+    //    }
 
-        if (!context.Enrollments.Any())
-        {
-            var s = context.Students.OrderBy(x => x.Id).Take(5).ToList();
-            if (s.Count < 5) return;
+    //    if (!context.Enrollments.Any())
+    //    {
+    //        var s = context.Students.OrderBy(x => x.Id).Take(5).ToList();
+    //        if (s.Count < 5) return;
 
-            var date = new DateTime(2024, 4, 1);
-            context.Enrollments.AddRange(
-                new Enrollment { StudentId = s[0].Id, CourseId = 1, EnrolledAt = date, ProgressPercentage = 40, Status = EnrollmentStatus.Active },
-                new Enrollment { StudentId = s[0].Id, CourseId = 2, EnrolledAt = date, ProgressPercentage = 100, Status = EnrollmentStatus.Completed, FinalGrade = 92.5m },
-                new Enrollment { StudentId = s[1].Id, CourseId = 1, EnrolledAt = date, ProgressPercentage = 70, Status = EnrollmentStatus.Active },
-                new Enrollment { StudentId = s[1].Id, CourseId = 3, EnrolledAt = date, ProgressPercentage = 20, Status = EnrollmentStatus.Dropped },
-                new Enrollment { StudentId = s[2].Id, CourseId = 2, EnrolledAt = date, ProgressPercentage = 100, Status = EnrollmentStatus.Completed, FinalGrade = 85m },
-                new Enrollment { StudentId = s[2].Id, CourseId = 4, EnrolledAt = date, ProgressPercentage = 10, Status = EnrollmentStatus.Active },
-                new Enrollment { StudentId = s[3].Id, CourseId = 3, EnrolledAt = date, ProgressPercentage = 5, Status = EnrollmentStatus.Dropped },
-                new Enrollment { StudentId = s[4].Id, CourseId = 1, EnrolledAt = date, ProgressPercentage = 100, Status = EnrollmentStatus.Completed, FinalGrade = 78m });
-            context.SaveChanges();
-            Console.WriteLine("Seeded 8 enrollments.");
-        }
-    }
+    //        var date = new DateTime(2024, 4, 1);
+    //        context.Enrollments.AddRange(
+    //            new Enrollment { StudentId = s[0].Id, CourseId = 1, EnrolledAt = date, ProgressPercentage = 40, Status = EnrollmentStatus.Active },
+    //            new Enrollment { StudentId = s[0].Id, CourseId = 2, EnrolledAt = date, ProgressPercentage = 100, Status = EnrollmentStatus.Completed, FinalGrade = 92.5m },
+    //            new Enrollment { StudentId = s[1].Id, CourseId = 1, EnrolledAt = date, ProgressPercentage = 70, Status = EnrollmentStatus.Active },
+    //            new Enrollment { StudentId = s[1].Id, CourseId = 3, EnrolledAt = date, ProgressPercentage = 20, Status = EnrollmentStatus.Dropped },
+    //            new Enrollment { StudentId = s[2].Id, CourseId = 2, EnrolledAt = date, ProgressPercentage = 100, Status = EnrollmentStatus.Completed, FinalGrade = 85m },
+    //            new Enrollment { StudentId = s[2].Id, CourseId = 4, EnrolledAt = date, ProgressPercentage = 10, Status = EnrollmentStatus.Active },
+    //            new Enrollment { StudentId = s[3].Id, CourseId = 3, EnrolledAt = date, ProgressPercentage = 5, Status = EnrollmentStatus.Dropped },
+    //            new Enrollment { StudentId = s[4].Id, CourseId = 1, EnrolledAt = date, ProgressPercentage = 100, Status = EnrollmentStatus.Completed, FinalGrade = 78m });
+    //        context.SaveChanges();
+    //        Console.WriteLine("Seeded 8 enrollments.");
+    //    }
+    //}
 
     #endregion
 
