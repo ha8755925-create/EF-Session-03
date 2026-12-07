@@ -107,107 +107,107 @@ public class Program
     #endregion
 
 
-    #region Create
+    #region 2-Create
 
-    static int AddInstructor(string fullName, string email, string? bio)
-    {
-        using var context = new AppDbContext();
-        var instructor = new Instructor { FullName = fullName, Email = email, Bio = bio, JoinedAt = DateTime.Now };
-        context.Instructors.Add(instructor);
-        context.SaveChanges();
-        Console.WriteLine($"Instructor added. Generated Id = {instructor.Id}");
-        return instructor.Id;
-    }
+    //static int AddInstructor(string fullName, string email, string? bio)
+    //{
+    //    using var context = new AppDbContext();
+    //    var instructor = new Instructor { FullName = fullName, Email = email, Bio = bio, JoinedAt = DateTime.Now };
+    //    context.Instructors.Add(instructor);
+    //    context.SaveChanges();
+    //    Console.WriteLine($"Instructor added. Generated Id = {instructor.Id}");
+    //    return instructor.Id;
+    //}
 
-    static int AddCourse(string title, string? description, decimal price, CourseLevel level, int instructorId, int categoryId)
-    {
-        using var context = new AppDbContext();
+    //static int AddCourse(string title, string? description, decimal price, CourseLevel level, int instructorId, int categoryId)
+    //{
+    //    using var context = new AppDbContext();
 
-        if (string.IsNullOrWhiteSpace(title) || price < 0)
-        {
-            Console.WriteLine("Invalid course data (title is empty or price is negative).");
-            return 0;
-        }
+    //    if (string.IsNullOrWhiteSpace(title) || price < 0)
+    //    {
+    //        Console.WriteLine("Invalid course data (title is empty or price is negative).");
+    //        return 0;
+    //    }
 
-        if (!context.Instructors.Any(i => i.Id == instructorId))
-        {
-            Console.WriteLine($"Instructor {instructorId} does not exist.");
-            return 0;
-        }
+    //    if (!context.Instructors.Any(i => i.Id == instructorId))
+    //    {
+    //        Console.WriteLine($"Instructor {instructorId} does not exist.");
+    //        return 0;
+    //    }
 
-        if (!context.Categories.Any(c => c.Id == categoryId))
-        {
-            Console.WriteLine($"Category {categoryId} does not exist.");
-            return 0;
-        }
+    //    if (!context.Categories.Any(c => c.Id == categoryId))
+    //    {
+    //        Console.WriteLine($"Category {categoryId} does not exist.");
+    //        return 0;
+    //    }
 
-        var course = new Course
-        {
-            Title = title,
-            Description = description,
-            Price = price,
-            Level = level,
-            IsPublished = false,
-            PublishedAt = null,
-            InstructorId = instructorId,
-            CategoryId = categoryId
-        };
+    //    var course = new Course
+    //    {
+    //        Title = title,
+    //        Description = description,
+    //        Price = price,
+    //        Level = level,
+    //        IsPublished = false,
+    //        PublishedAt = null,
+    //        InstructorId = instructorId,
+    //        CategoryId = categoryId
+    //    };
 
-        context.Courses.Add(course);
-        context.SaveChanges();
-        Console.WriteLine($"Course added. Generated Id = {course.Id}");
-        return course.Id;
-    }
+    //    context.Courses.Add(course);
+    //    context.SaveChanges();
+    //    Console.WriteLine($"Course added. Generated Id = {course.Id}");
+    //    return course.Id;
+    //}
 
-    static void AddStudents()
-    {
-        using var context = new AppDbContext();
-        var students = new List<Student>
-        {
-            new() { FullName = "Khaled Samir", Email = "khaled@mail.com", DateOfBirth = new DateTime(2000, 2, 2) },
-            new() { FullName = "Laila Fathy",  Email = "laila@mail.com",  DateOfBirth = new DateTime(2001, 3, 3) },
-            new() { FullName = "Tarek Nabil",  Email = "tarek@mail.com",  DateOfBirth = new DateTime(1999, 4, 4) }
-        };
+    //static void AddStudents()
+    //{
+    //    using var context = new AppDbContext();
+    //    var students = new List<Student>
+    //    {
+    //        new() { FullName = "Khaled Samir", Email = "khaled@mail.com", DateOfBirth = new DateTime(2000, 2, 2) },
+    //        new() { FullName = "Laila Fathy",  Email = "laila@mail.com",  DateOfBirth = new DateTime(2001, 3, 3) },
+    //        new() { FullName = "Tarek Nabil",  Email = "tarek@mail.com",  DateOfBirth = new DateTime(1999, 4, 4) }
+    //    };
 
-        context.Students.AddRange(students);
-        context.SaveChanges();
-        Console.WriteLine("Students added. Ids: " + string.Join(", ", students.Select(s => s.Id)));
-    }
+    //    context.Students.AddRange(students);
+    //    context.SaveChanges();
+    //    Console.WriteLine("Students added. Ids: " + string.Join(", ", students.Select(s => s.Id)));
+    //}
 
-    static void EnrollStudent(int studentId, int courseId)
-    {
-        using var context = new AppDbContext();
+    //static void EnrollStudent(int studentId, int courseId)
+    //{
+    //    using var context = new AppDbContext();
 
-        var student = context.Students.Find(studentId);
-        if (student is null) { Console.WriteLine($"Refused: student {studentId} not found."); return; }
+    //    var student = context.Students.Find(studentId);
+    //    if (student is null) { Console.WriteLine($"Refused: student {studentId} not found."); return; }
 
-        var course = context.Courses.Find(courseId);
-        if (course is null) { Console.WriteLine($"Refused: course {courseId} not found."); return; }
+    //    var course = context.Courses.Find(courseId);
+    //    if (course is null) { Console.WriteLine($"Refused: course {courseId} not found."); return; }
 
-        if (!course.IsPublished)
-        {
-            Console.WriteLine($"Refused: '{course.Title}' is not published yet.");
-            return;
-        }
+    //    if (!course.IsPublished)
+    //    {
+    //        Console.WriteLine($"Refused: '{course.Title}' is not published yet.");
+    //        return;
+    //    }
 
-        if (context.Enrollments.Find(studentId, courseId) is not null)
-        {
-            Console.WriteLine($"Refused: {student.FullName} is already enrolled in '{course.Title}'.");
-            return;
-        }
+    //    if (context.Enrollments.Find(studentId, courseId) is not null)
+    //    {
+    //        Console.WriteLine($"Refused: {student.FullName} is already enrolled in '{course.Title}'.");
+    //        return;
+    //    }
 
-        context.Enrollments.Add(new Enrollment
-        {
-            StudentId = studentId,
-            CourseId = courseId,
-            EnrolledAt = DateTime.Now,
-            ProgressPercentage = 0,
-            Status = EnrollmentStatus.Active
-        });
+    //    context.Enrollments.Add(new Enrollment
+    //    {
+    //        StudentId = studentId,
+    //        CourseId = courseId,
+    //        EnrolledAt = DateTime.Now,
+    //        ProgressPercentage = 0,
+    //        Status = EnrollmentStatus.Active
+    //    });
 
-        context.SaveChanges();
-        Console.WriteLine($"{student.FullName} enrolled in '{course.Title}'.");
-    }
+    //    context.SaveChanges();
+    //    Console.WriteLine($"{student.FullName} enrolled in '{course.Title}'.");
+    //}
 
     #endregion
 
