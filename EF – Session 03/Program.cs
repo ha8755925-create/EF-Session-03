@@ -335,7 +335,7 @@ public class Program
     #endregion
 
 
-    #region Delete
+    #region  5-Delete
 
     static void Unenroll(int studentId, int courseId)
     {
@@ -412,7 +412,7 @@ public class Program
     #endregion
 
 
-    #region Bulk Operations
+    #region 6- Bulk Operations
 
     static void BulkRaisePrice(CourseLevel level)
     {
