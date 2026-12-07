@@ -337,77 +337,77 @@ public class Program
 
     #region  5-Delete
 
-    static void Unenroll(int studentId, int courseId)
-    {
-        using var context = new AppDbContext();
-        var enrollment = context.Enrollments.Find(studentId, courseId);
-        if (enrollment is null) { Console.WriteLine("Enrollment not found, nothing to delete."); return; }
+    //static void Unenroll(int studentId, int courseId)
+    //{
+    //    using var context = new AppDbContext();
+    //    var enrollment = context.Enrollments.Find(studentId, courseId);
+    //    if (enrollment is null) { Console.WriteLine("Enrollment not found, nothing to delete."); return; }
 
-        context.Enrollments.Remove(enrollment);
-        context.SaveChanges();
-        Console.WriteLine($"Student {studentId} unenrolled from course {courseId}.");
-    }
+    //    context.Enrollments.Remove(enrollment);
+    //    context.SaveChanges();
+    //    Console.WriteLine($"Student {studentId} unenrolled from course {courseId}.");
+    //}
 
-    static void DeleteCategoryUnsafe(int id)
-    {
-        using var context = new AppDbContext();
-        var category = context.Categories.Find(id);
-        if (category is null) { Console.WriteLine($"Category {id} not found."); return; }
+    //static void DeleteCategoryUnsafe(int id)
+    //{
+    //    using var context = new AppDbContext();
+    //    var category = context.Categories.Find(id);
+    //    if (category is null) { Console.WriteLine($"Category {id} not found."); return; }
 
-        try
-        {
-            context.Categories.Remove(category);
-            context.SaveChanges();
-            Console.WriteLine("Category deleted.");
-        }
-        catch (DbUpdateException ex)
-        {
-            Console.WriteLine("Delete failed: " + (ex.InnerException?.Message ?? ex.Message));
-        }
-    }
+    //    try
+    //    {
+    //        context.Categories.Remove(category);
+    //        context.SaveChanges();
+    //        Console.WriteLine("Category deleted.");
+    //    }
+    //    catch (DbUpdateException ex)
+    //    {
+    //        Console.WriteLine("Delete failed: " + (ex.InnerException?.Message ?? ex.Message));
+    //    }
+    //}
 
-    static void DeleteCategorySafe(int id)
-    {
-        using var context = new AppDbContext();
-        var category = context.Categories.Find(id);
-        if (category is null) { Console.WriteLine($"Category {id} not found."); return; }
+    //static void DeleteCategorySafe(int id)
+    //{
+    //    using var context = new AppDbContext();
+    //    var category = context.Categories.Find(id);
+    //    if (category is null) { Console.WriteLine($"Category {id} not found."); return; }
 
-        if (context.Categories.Any(c => c.ParentCategoryId == id))
-        {
-            Console.WriteLine($"Refused: '{category.Name}' still has sub-categories.");
-            return;
-        }
+    //    if (context.Categories.Any(c => c.ParentCategoryId == id))
+    //    {
+    //        Console.WriteLine($"Refused: '{category.Name}' still has sub-categories.");
+    //        return;
+    //    }
 
-        if (context.Courses.Any(c => c.CategoryId == id))
-        {
-            Console.WriteLine($"Refused: '{category.Name}' still has courses.");
-            return;
-        }
+    //    if (context.Courses.Any(c => c.CategoryId == id))
+    //    {
+    //        Console.WriteLine($"Refused: '{category.Name}' still has courses.");
+    //        return;
+    //    }
 
-        context.Categories.Remove(category);
-        context.SaveChanges();
-        Console.WriteLine($"Category '{category.Name}' deleted.");
-    }
+    //    context.Categories.Remove(category);
+    //    context.SaveChanges();
+    //    Console.WriteLine($"Category '{category.Name}' deleted.");
+    //}
 
-    static void DeleteCourse(int courseId)
-    {
-        using var context = new AppDbContext();
-        var course = context.Courses.Find(courseId);
-        if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
+    //static void DeleteCourse(int courseId)
+    //{
+    //    using var context = new AppDbContext();
+    //    var course = context.Courses.Find(courseId);
+    //    if (course is null) { Console.WriteLine($"Course {courseId} not found."); return; }
 
-        int before = context.Enrollments.Count(e => e.CourseId == courseId);
-        Console.WriteLine($"Enrollments before delete: {before}");
+    //    int before = context.Enrollments.Count(e => e.CourseId == courseId);
+    //    Console.WriteLine($"Enrollments before delete: {before}");
 
-        context.Courses.Remove(course);
-        context.SaveChanges();
+    //    context.Courses.Remove(course);
+    //    context.SaveChanges();
 
-        // The enrollments were removed because Enrollment -> Course is a REQUIRED relationship
-        // (CourseId is a non-nullable part of the key), and for required relationships EF Core's
-        // default (and our explicit OnDelete(Cascade)) is cascade delete: the database deletes
-        // the child rows automatically when the parent course row is deleted.
-        int after = context.Enrollments.Count(e => e.CourseId == courseId);
-        Console.WriteLine($"Enrollments after delete: {after}");
-    }
+    //    // The enrollments were removed because Enrollment -> Course is a REQUIRED relationship
+    //    // (CourseId is a non-nullable part of the key), and for required relationships EF Core's
+    //    // default (and our explicit OnDelete(Cascade)) is cascade delete: the database deletes
+    //    // the child rows automatically when the parent course row is deleted.
+    //    int after = context.Enrollments.Count(e => e.CourseId == courseId);
+    //    Console.WriteLine($"Enrollments after delete: {after}");
+    //}
 
     #endregion
 
