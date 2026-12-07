@@ -414,23 +414,23 @@ public class Program
 
     #region 6- Bulk Operations
 
-    static void BulkRaisePrice(CourseLevel level)
-    {
-        using var context = new AppDbContext();
-        int rows = context.Courses
-            .Where(c => c.IsPublished && c.Level == level)
-            .ExecuteUpdate(s => s.SetProperty(c => c.Price, c => c.Price * 1.10m));
-        Console.WriteLine($"Bulk price raise (+10%) for published {level} courses: {rows} row(s) affected.");
-    }
+    //static void BulkRaisePrice(CourseLevel level)
+    //{
+    //    using var context = new AppDbContext();
+    //    int rows = context.Courses
+    //        .Where(c => c.IsPublished && c.Level == level)
+    //        .ExecuteUpdate(s => s.SetProperty(c => c.Price, c => c.Price * 1.10m));
+    //    Console.WriteLine($"Bulk price raise (+10%) for published {level} courses: {rows} row(s) affected.");
+    //}
 
-    static void BulkDeleteDropped()
-    {
-        using var context = new AppDbContext();
-        int rows = context.Enrollments
-            .Where(e => e.Status == EnrollmentStatus.Dropped)
-            .ExecuteDelete();
-        Console.WriteLine($"Bulk delete of Dropped enrollments: {rows} row(s) affected.");
-    }
+    //static void BulkDeleteDropped()
+    //{
+    //    using var context = new AppDbContext();
+    //    int rows = context.Enrollments
+    //        .Where(e => e.Status == EnrollmentStatus.Dropped)
+    //        .ExecuteDelete();
+    //    Console.WriteLine($"Bulk delete of Dropped enrollments: {rows} row(s) affected.");
+    //}
 
     #endregion
 }
